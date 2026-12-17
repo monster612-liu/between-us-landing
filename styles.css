@@ -480,3 +480,19 @@ html{scroll-behavior:smooth}
   url("felt-texture.jpg?v=45") center top/1700px repeat}
 .caption-doodle{display:flex;align-items:center;justify-content:center}
 .caption-doodle img{height:52px;width:auto;max-width:88%;object-fit:contain;mix-blend-mode:multiply}
+.caption-doodle img{height:64px;max-width:94%}
+
+/* v49: procedural CSS felt — zero image requests, seamless */
+.walls,.join{
+  background-color:#F7F3EA;
+  background-image:
+    radial-gradient(1200px 700px at 18% 0%,rgba(255,255,255,.75),transparent 60%),
+    radial-gradient(1000px 800px at 88% 32%,rgba(232,220,196,.5),transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.55) 0px, rgba(255,255,255,0) 3px,
+      rgba(0,0,0,0) 46px,
+      rgba(120,100,70,.10) 52px, rgba(120,100,70,.16) 54px,
+      rgba(255,255,255,.5) 57px, rgba(255,255,255,0) 60px);
+  background-size:auto,auto,240px 240px,60px 100%;
+}
