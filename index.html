@@ -32,7 +32,8 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Felt 织思墙","alternateName":"Felt","applicationCategory":"DesignApplication","operatingSystem":"Web","url":"https://between-us.top","inLanguage":["zh-CN","en"],"description":"非线性思考墙：把灵感碎片贴上墙，用棉绳系住感觉有关的一切，让想法自己长出关系。","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"每面墙免费 30 张卡、20 根绳"},{"@type":"Offer","name":"Pro","price":"8","priceCurrency":"USD","description":"无限卡片与棉绳、私密可参与分享"}]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='7' fill='%23C84B31'/%3E%3Cpath d='M16 20 L16 29' stroke='%23232426' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="preload" as="image" href="hero-poster.jpg">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -57,16 +58,12 @@
 
   <!-- ① emotion -->
   <section class="hero">
-    <div class="hero-cards" aria-hidden="true">
-      <figure class="hcard hc1"><i></i><p data-i18n="hc1">凌晨三点，<br>那个画面又回来了</p></figure>
-      <figure class="hcard hc2 polaroid"><i></i><span class="photo photo-sea"></span><p data-i18n="hc2">海边，风很大</p></figure>
-      <figure class="hcard hc3"><i></i><p data-i18n="hc3">她说：先别想清楚，<br>先贴上来</p></figure>
-      <figure class="hcard hc4"><i></i><p data-i18n="hc4">未命名 · 07</p></figure>
-      <svg class="hero-thread" viewBox="0 0 1200 700" preserveAspectRatio="none">
-        <path d="M180 210 Q 420 330 610 250" />
-        <path d="M610 250 Q 830 170 1010 300" />
-        <path d="M300 520 Q 560 430 820 540" />
-      </svg>
+    <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg">
+        <source src="hero-wall.webm" type="video/webm">
+        <source src="hero-wall.mp4" type="video/mp4">
+      </video>
+      <div class="hero-veil"></div>
     </div>
 
     <div class="hero-core reveal in">

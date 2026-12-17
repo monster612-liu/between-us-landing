@@ -180,3 +180,25 @@ h1 br{display:block}
 .lang-seg button:hover{color:var(--vermilion)}
 .lang-seg button.active{background:var(--ink);color:var(--paper)}
 .lang-seg button:focus-visible{outline:2px solid var(--vermilion);outline-offset:2px}
+
+/* v6: full-screen living wall hero */
+.hero{overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1}
+.hero-media video{width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  transform:scale(1.03);filter:saturate(.94) contrast(.99) brightness(1.02)}
+.hero-veil{position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 52%, rgba(252,251,247,.88) 0%, rgba(252,251,247,.62) 46%, rgba(252,251,247,0) 78%),
+    linear-gradient(180deg, rgba(252,251,247,.72) 0%, rgba(252,251,247,0) 18%, rgba(252,251,247,0) 76%, var(--paper) 100%)}
+.hero-core{text-shadow:0 1px 24px rgba(252,251,247,.9)}
+.hero .eyebrow{display:inline-block;padding:7px 16px 7px calc(16px + .62em);border-radius:999px;
+  background:rgba(252,251,247,.66);backdrop-filter:blur(8px)}
+.hero .hero-note{color:#6E6A5E}
+.scroll-hint{background:rgba(35,36,38,.22)}
+@media (max-width:860px){
+  .hero-media video{object-position:center 38%}
+  .hero-veil{background:
+    radial-gradient(ellipse 96% 58% at 50% 52%, rgba(252,251,247,.92) 0%, rgba(252,251,247,.7) 52%, rgba(252,251,247,.08) 84%),
+    linear-gradient(180deg, rgba(252,251,247,.78) 0%, rgba(252,251,247,0) 20%, rgba(252,251,247,0) 74%, var(--paper) 100%)}
+}
+@media (prefers-reduced-motion:reduce){.hero-media video{display:none}.hero-media{background:url(hero-poster.jpg) center 42%/cover}}
