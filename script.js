@@ -2,7 +2,7 @@
 // zh → 中文 + 国内价；otherwise English + overseas price. Never both on screen.
 const I18N = {
   zh: {
-    brandCn: "织思墙", topCta: "开始织", cta: "贴下第一个念头",
+    brandCn: "系念", navScenes: "场景", navPrice: "价格", topCta: "开始织", cta: "贴下第一个念头",
     eyebrow: "一 面 真 实 的 墙",
     h1: "把一闪而过的念头，<br>贴住。",
     heroSub: "眼前这面关于时间的墙，是作者亲手织下的 50 张卡。你的下一个念头，也值得被这样贴住。",
@@ -29,10 +29,10 @@ const I18N = {
     thoughts: ["一个还没想清楚的念头", "刚才闪过的画面", "这句先记下来", "感觉和它有关", "先贴上来再说", "未命名 · 01", "以后会懂的", "留给明天的我"],
     s1cap:"第一次见面那天",s1h:"恋爱墙",s1p:"重要时刻不再散落在相册与聊天记录里。一张张贴住，系成只属于你们的故事。",s2cap:"一部电影，一本书，一次远行",s2h:"探索墙",s2p:"灵感不用先归类。贴上来互相照亮，下一个想法，会自己长出来。",s3cap:"只递给一个人",s3h:"私密墙",s3p:"一道口令，一面只属于你们的墙。对方也能织进来，关系在墙上继续生长。",
     copyLink: "复制落地页链接", copied: "已复制，去递给一个人", shareX: "分享到 X", footKeys: "非线性思考 · 灵感捕捉 · 一起织", seed: "先贴上来再说",
-    title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
+    title: "Felt 系念 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
   en: {
-    brandCn: "", topCta: "Start weaving", cta: "Pin your first thought",
+    brandCn: "", navScenes: "Scenes", navPrice: "Pricing", topCta: "Start weaving", cta: "Pin your first thought",
     eyebrow: "A REAL WALL, WOVEN BY HAND",
     h1: "Pin down the thought<br>before it drifts away.",
     heroSub: "This wall about time is real — 50 cards the author wove by hand. Your next thought deserves to be pinned like this.",
@@ -197,7 +197,7 @@ document.getElementById("copyLink").addEventListener("click", async e => {
 });
 document.getElementById("shareX").addEventListener("click", e => {
   const text = lang === "zh"
-    ? "把一闪而过的念头，贴住。Felt 织思墙——不是笔记，不是白板，是一面让想法自己长出关系的墙。"
+    ? "把一闪而过的念头，贴住。Felt 系念——不是笔记，不是白板，是一面让想法自己长出关系的墙。"
     : "Pin down the thought before it drifts away. Felt — a wall where ideas grow their own connections.";
   e.currentTarget.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
     + "&url=" + encodeURIComponent(shareUrl());
