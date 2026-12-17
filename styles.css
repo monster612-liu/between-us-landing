@@ -475,3 +475,6 @@ html{scroll-behavior:smooth}
   linear-gradient(180deg,rgba(252,251,247,.55),rgba(252,251,247,.35) 30%,rgba(252,251,247,.5)),
   url("felt-texture.jpg?v=45") center/1100px repeat}
 .scene-pola figcaption{font-size:23px;letter-spacing:.35em}
+.walls,.join{max-width:none;background:
+  linear-gradient(180deg,rgba(252,251,247,.62),rgba(252,251,247,.45) 40%,rgba(252,251,247,.6)),
+  url("felt-texture.jpg?v=45") center top/1700px repeat}
