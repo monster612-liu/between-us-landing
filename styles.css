@@ -173,3 +173,28 @@ h1 br{display:block}
   .top{padding:16px 20px}
   .brand-cn{display:none}
 }
+
+/* v3: demo wall veil */
+.demo-entry{margin-top:30px;display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:15.5px;color:var(--ink-soft);
+  padding:10px 6px;border-bottom:1px solid rgba(200,75,49,.35);transition:.25s}
+.demo-entry:hover{color:var(--vermilion);border-bottom-color:var(--vermilion);gap:16px}
+.demo-wall-name{font-size:12.5px;letter-spacing:.14em;color:var(--ink-faint)}
+.veil{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;
+  background:rgba(246,242,233,.72);backdrop-filter:blur(10px);opacity:0;transition:opacity .32s}
+.veil[hidden]{display:none}
+.veil.show{opacity:1}
+.veil-card{position:relative;width:min(440px,100%);background:var(--card);border-radius:6px;box-shadow:0 40px 90px -30px rgba(60,50,30,.4);
+  padding:52px 44px 44px;text-align:center;transform:translateY(16px) rotate(-.4deg);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.veil.show .veil-card{transform:translateY(0) rotate(-.4deg)}
+.veil-card .pin-mark.big{margin-bottom:26px}
+.veil-close{position:absolute;top:12px;right:16px;font-size:24px;line-height:1;color:var(--ink-faint);padding:6px}
+.veil-close:hover{color:var(--vermilion)}
+.veil-card h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.veil-sub{margin-top:18px;font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink-soft)}
+.veil-pass-label{margin-top:34px;font-size:11.5px;letter-spacing:.4em;text-indent:.4em;color:var(--ink-faint)}
+.veil-pass{margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:16px;
+  border:1px dashed rgba(185,172,147,.8);border-radius:4px;padding:13px 18px;background:var(--paper)}
+.veil-pass code{font-family:var(--serif);font-size:19px;letter-spacing:.22em;color:var(--ink)}
+.veil-pass button{font-size:13px;color:var(--vermilion);letter-spacing:.1em}
+.veil-cta{margin-top:30px;padding:16px 38px 16px 42px}
+.veil-note{margin-top:18px;font-size:12.5px;letter-spacing:.1em;color:var(--ink-faint)}

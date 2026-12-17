@@ -31,3 +31,7 @@ Felt 织思墙的营销落地页。**与产品本体严格区分：**
 - SEO：canonical / hreflang / OG+Twitter 卡片（og.png 1200×630）/ JSON-LD SoftwareApplication / robots.txt / sitemap.xml。绑自定义域名时把 canonical、og:url、og:image、robots、sitemap 里的 vercel 域名一并换掉。
 - 转化：CTA 全带 UTM（utm_content 区分 hero/try/join/top/sticky）；试玩墙预置一张种子卡，点 2 张即出转化入口；移动端吸底 CTA；复制链接 / 分享到 X。
 - 数据：已埋 Vercel Analytics 脚本与 cta_click / copy_link / share_x 事件，需在 Vercel 项目 Analytics 页点一次 Enable 才开始收数。
+
+## v3（2026-12-17）真墙入口
+
+Hero 次入口「或先走进一面真的墙」→ 面纱弹窗（口令复制 + 揭开面纱），指向作者私密分享墙 galaxy（只读）。链接与口令在 script.js 的 DEMO_WALL 一处，轮换时只改那里。注意：当前分享链接有效期至 2026-12-24，到期前需换永久链接。

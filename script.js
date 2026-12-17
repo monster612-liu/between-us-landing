@@ -26,6 +26,7 @@ const I18N = {
     joinNote: "Google 一键或邮箱验证码 · 30 秒进墙",
     price: "Pro <b>¥15</b> / 月 · <b>¥98</b> / 年 · 微信 / 支付宝",
     thoughts: ["一个还没想清楚的念头", "刚才闪过的画面", "这句先记下来", "感觉和它有关", "先贴上来再说", "未命名 · 01", "以后会懂的", "留给明天的我"],
+    demoEntry: "或先走进一面真的墙", demoWallTheme: "关于时间", veilTitle: "这面墙，只递给一个人。", veilSub: "galaxy · 50 张卡 · 30 根绳，关于时间。<br>这是作者真实织下的一面墙，只读呈现，慢慢看。", veilPassLabel: "访问口令", veilCopy: "复制", veilCopied: "已复制", veilEnter: "揭开面纱", veilNote: "口令已备好，粘贴即可进入",
     copyLink: "复制落地页链接", copied: "已复制，去递给一个人", shareX: "分享到 X", footKeys: "非线性思考 · 灵感捕捉 · 一起织", seed: "先贴上来再说",
     title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
@@ -54,6 +55,7 @@ const I18N = {
     joinNote: "Google one-tap or email code · In within 30 seconds",
     price: "Pro <b>$8</b> / month · <b>$64</b> / year · <b>$99</b> lifetime",
     thoughts: ["a thought not yet figured out", "that image, just now", "write this down first", "feels related somehow", "pin first, think later", "untitled · 01", "it'll make sense later", "for tomorrow's me"],
+    demoEntry: "Or step inside a real wall first", demoWallTheme: "on time", veilTitle: "This wall is handed to one person.", veilSub: "galaxy · 50 cards · 30 threads, on time.<br>A real wall the author wove. Read-only — take your time.", veilPassLabel: "Passcode", veilCopy: "Copy", veilCopied: "Copied", veilEnter: "Lift the veil", veilNote: "Passcode ready — just paste it in",
     copyLink: "Copy this page's link", copied: "Copied — hand it to someone", shareX: "Share on X", footKeys: "Non-linear thinking · Idea capture · Weave together", seed: "pin first, think later",
     title: "Felt · Pin down the thought before it drifts away"
   }
@@ -187,3 +189,35 @@ document.getElementById("shareX").addEventListener("click", e => {
 // CTA funnel events (Vercel Analytics, queued until enabled)
 document.querySelectorAll("[data-cta]").forEach(a =>
   a.addEventListener("click", () => { if (window.va) va("event", { name: "cta_click", data: { position: a.dataset.cta, lang } }); }));
+
+// demo wall: a real private-share wall behind a veil. Swap url/passcode here when rotating.
+const DEMO_WALL = {
+  url: "https://between-us.top/#private-share=af4586cdd2924493",
+  passcode: "微风云端74"
+};
+const veil = document.getElementById("demoVeil");
+document.getElementById("veilPass").textContent = DEMO_WALL.passcode;
+document.getElementById("veilEnter").href = DEMO_WALL.url;
+function openVeil() {
+  veil.hidden = false;
+  requestAnimationFrame(() => veil.classList.add("show"));
+  document.getElementById("veilClose").focus();
+  if (window.va) va("event", { name: "demo_wall_open" });
+}
+function closeVeil() {
+  veil.classList.remove("show");
+  setTimeout(() => veil.hidden = true, 320);
+}
+document.getElementById("demoEntry").addEventListener("click", openVeil);
+document.getElementById("veilClose").addEventListener("click", closeVeil);
+veil.addEventListener("click", e => { if (e.target === veil) closeVeil(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !veil.hidden) closeVeil(); });
+document.getElementById("veilCopy").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(DEMO_WALL.passcode); } catch (_) {}
+  e.target.textContent = I18N[lang].veilCopied;
+  setTimeout(() => e.target.textContent = I18N[lang].veilCopy, 1800);
+});
+document.getElementById("veilEnter").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(DEMO_WALL.passcode); } catch (_) {}
+  if (window.va) va("event", { name: "demo_wall_enter" });
+});
