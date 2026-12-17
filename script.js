@@ -6,6 +6,8 @@ const I18N = {
     eyebrow: "一 面 真 实 的 墙",
     h1: "把一闪而过的念头，<br>贴住。",
     heroSub: "眼前这面关于时间的墙，是作者亲手织下的 50 张卡。<br>你的下一个念头，也值得被这样贴住。",
+    polaCap: "galaxy · 关于时间 —— 作者亲手织下的 50 张卡",
+    polaCap: "galaxy · on time — 50 cards, woven by hand",
     heroNote: "免费 · 打开就能织 · 不用下载 · 无需信用卡",
     hc1: "凌晨三点，<br>那个画面又回来了", hc2: "海边，风很大",
     hc3: "她说：先别想清楚，<br>先贴上来", hc4: "未命名 · 07",

@@ -217,3 +217,39 @@ h1 br{display:block}
 .hero h1{text-shadow:0 1px 24px rgba(252,251,247,.85)}
 .top .lang-seg{background:rgba(252,251,247,.78);backdrop-filter:blur(8px)}
 .top .top-cta{background:rgba(252,251,247,.78);backdrop-filter:blur(8px)}
+
+/* v14: polaroid hero — text left, living wall in a hand-made polaroid right */
+.hero{min-height:auto;display:grid;grid-template-columns:minmax(340px,1fr) 1.18fr;align-items:center;
+  gap:clamp(36px,5vw,84px);max-width:1420px;margin:0 auto;padding:158px clamp(24px,6vw,88px) 104px;text-align:left;overflow:visible}
+.hero-string{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero-string path{fill:none;stroke:var(--thread,#B9A888);stroke-width:1.4;opacity:.6}
+.hero-core{max-width:560px;text-shadow:none;z-index:1}
+.hero .eyebrow{background:none;padding:0}
+.hero h1{text-shadow:none;font-size:clamp(44px,4.6vw,68px);line-height:1.28}
+.hero-sub{color:var(--ink-soft);text-shadow:none}
+.hero .hero-note{display:block;background:none;padding:0;color:var(--ink-faint)}
+.polaroid{position:relative;z-index:1;margin:0;background:#FFFDF8;padding:18px 18px 0;border-radius:4px;
+  box-shadow:0 2px 6px rgba(60,50,30,.10),0 18px 42px rgba(60,50,30,.16),0 42px 90px rgba(60,50,30,.14);
+  transform:rotate(-1.2deg);transition:transform .7s cubic-bezier(.22,1,.36,1);
+  animation:polaFloat 7s ease-in-out infinite}
+.polaroid:hover{transform:rotate(0deg) scale(1.012)}
+@keyframes polaFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.pola-photo{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:url(hero-poster.jpg) center/cover}
+.pola-photo video{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;height:66px;
+  font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:#5A564C}
+.polaroid figcaption em{font-style:normal;font-size:12.5px;letter-spacing:.18em;color:#A39C8C;white-space:nowrap}
+.pola-tape{position:absolute;top:-14px;left:50%;width:128px;height:30px;transform:translateX(-50%) rotate(-2deg);
+  background:rgba(232,220,190,.72);backdrop-filter:blur(1px);border-left:1px dashed rgba(160,145,105,.35);
+  border-right:1px dashed rgba(160,145,105,.35);z-index:2}
+.pola-pin{position:absolute;top:14px;left:14px;width:15px;height:15px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#E87A5E,#C84B31 65%,#9E3822);
+  box-shadow:0 3px 6px rgba(90,40,20,.4)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:118px 22px 84px;gap:44px}
+  .hero-string{display:none}
+  .hero-core{max-width:640px}
+  .polaroid{max-width:640px;width:100%;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.polaroid{animation:none}.pola-photo video{display:none}}
