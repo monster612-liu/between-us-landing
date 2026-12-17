@@ -201,3 +201,19 @@ document.getElementById("shareX").addEventListener("click", e => {
 // CTA funnel events (Vercel Analytics, queued until enabled)
 document.querySelectorAll("[data-cta]").forEach(a =>
   a.addEventListener("click", () => { if (window.va) va("event", { name: "cta_click", data: { position: a.dataset.cta, lang } }); }));
+
+// channel attribution: forward inbound utm_* to product CTAs so seed posts
+// (即刻 / 小红书 / X / 私聊) stay distinguishable after the landing hop.
+// utm_content keeps naming the CTA position (hero/top/try/join/sticky).
+(() => {
+  const inbound = new URLSearchParams(location.search);
+  const source = inbound.get("utm_source");
+  if (!source) return;
+  document.querySelectorAll('a[href*="between-us.top"]').forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set("utm_source", source);
+    u.searchParams.set("utm_medium", inbound.get("utm_medium") || "seed");
+    u.searchParams.set("utm_campaign", inbound.get("utm_campaign") || "seed");
+    a.href = u.toString();
+  });
+})();
