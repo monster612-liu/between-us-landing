@@ -264,3 +264,4 @@ h1 br{display:block}
 .pola-string{position:absolute;left:-46%;top:-64px;width:48%;height:110px;pointer-events:none;z-index:-1;overflow:visible}
 .pola-string path{fill:none;stroke:var(--thread,#B9A888);stroke-width:1.4;opacity:.65}
 @media (max-width:900px){.pola-string{display:none}}
+.pola-string{left:-44%;width:50%}
