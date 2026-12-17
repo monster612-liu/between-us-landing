@@ -290,3 +290,12 @@ h1 br{display:block}
   .pola-cta{text-align:left}
   .pola-meta{font-size:12px}
 }
+
+/* v19: specificity fix — white frame must grow to hold the copy */
+.hero{display:block;overflow:visible}
+.hero .polaroid{width:min(940px,94vw);margin:0 auto}
+.hero .polaroid .pola-body{display:block;height:auto;min-height:0}
+.hero .polaroid .pola-meta{display:flex;justify-content:space-between;align-items:baseline}
+.hero .polaroid .hero-core{position:static;max-width:none;text-align:left}
+.hero .polaroid h1{position:static}
+@media (max-width:760px){.hero .polaroid{width:96vw}}
