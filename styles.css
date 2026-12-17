@@ -329,3 +329,8 @@ h1 br{display:block}
 .top .brand{background:rgba(252,251,247,.82);backdrop-filter:blur(8px);padding:8px 16px;border-radius:999px}
 .top .top-cta{color:var(--ink);background:rgba(252,251,247,.85)}
 @media (max-width:760px){.hero h1{white-space:normal;font-size:clamp(42px,12.5vw,60px)}}
+
+/* v23: mini-wall cards hard bounds */
+.mini-wall .mcard{max-width:44%}
+.mini-wall .mcard.polaroid{width:106px}
+.mini-wall .mcard p{color:var(--ink-soft)}
