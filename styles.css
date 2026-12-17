@@ -253,3 +253,8 @@ h1 br{display:block}
   .polaroid{max-width:640px;width:100%;margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){.polaroid{animation:none}.pola-photo video{display:none}}
+
+/* v15: bigger presence on wide screens */
+.hero{max-width:1580px;grid-template-columns:minmax(360px,.92fr) 1.3fr;min-height:94svh;padding-left:clamp(24px,4.5vw,72px);padding-right:clamp(24px,4.5vw,72px)}
+.polaroid figcaption{color:#4E4A40}
+@media (max-width:900px){.hero{min-height:auto}}
