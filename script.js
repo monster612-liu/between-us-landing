@@ -2,10 +2,10 @@
 // zh → 中文 + 国内价；otherwise English + overseas price. Never both on screen.
 const I18N = {
   zh: {
-    brandCn: "织思墙", topCta: "开始织", cta: "开始织",
-    eyebrow: "非 线 性 思 考 墙",
+    brandCn: "织思墙", topCta: "开始织", cta: "开始织我的墙",
+    eyebrow: "一 面 真 实 的 墙",
     h1: "把一闪而过的念头，<br>贴住。",
-    heroSub: "不是笔记，不是白板。<br>是一面让想法自己长出关系的墙。",
+    heroSub: "眼前这面关于时间的墙，是作者亲手织下的 50 张卡。<br>你的下一个念头，也值得被这样贴住。",
     heroNote: "免费 · 打开就能织 · 不用下载 · 无需信用卡",
     hc1: "凌晨三点，<br>那个画面又回来了", hc2: "海边，风很大",
     hc3: "她说：先别想清楚，<br>先贴上来", hc4: "未命名 · 07",
@@ -30,10 +30,10 @@ const I18N = {
     title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
   en: {
-    brandCn: "", topCta: "Start weaving", cta: "Start weaving",
-    eyebrow: "A NON-LINEAR THINKING WALL",
+    brandCn: "", topCta: "Start weaving", cta: "Start my wall",
+    eyebrow: "A REAL WALL, WOVEN BY HAND",
     h1: "Pin down the thought<br>before it drifts away.",
-    heroSub: "Not notes. Not a whiteboard.<br>A wall where ideas grow their own connections.",
+    heroSub: "This wall about time is real — 50 cards the author wove by hand.<br>Your next thought deserves to be pinned like this.",
     heroNote: "Free · In your browser · No download · No credit card",
     hc1: "3 a.m. —<br>that image came back", hc2: "the sea, windy",
     hc3: "She said: don't figure it out yet,<br>pin it first", hc4: "untitled · 07",
