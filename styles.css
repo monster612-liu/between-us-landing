@@ -360,3 +360,28 @@ h1 br{display:block}
   box-shadow:0 5px 12px rgba(90,40,20,.4),0 0 0 5px rgba(252,251,247,.55)}
 .hero .hero-core::before{background:radial-gradient(ellipse at center,rgba(252,251,247,.82) 0,rgba(252,251,247,.45) 48%,rgba(252,251,247,0) 74%)}
 @media (max-width:760px){.hero .hero-core{bottom:84px}}
+
+/* v26: three scene polaroids — value you can feel, not feature boxes */
+.walls .section-head h2{font-size:clamp(38px,4.6vw,62px)}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,64px);
+  max-width:1240px;margin:76px auto 0;padding:0 24px}
+.scene{transform:translateY(var(--lift))}
+.scene-pola{position:relative;margin:0;background:#FFFDF8;padding:16px 16px 0;border-radius:4px;
+  transform:rotate(var(--r));transition:transform .7s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 2px 6px rgba(60,50,30,.08),0 20px 44px rgba(60,50,30,.14),0 44px 90px rgba(60,50,30,.10)}
+.scene:hover .scene-pola{transform:rotate(0deg) translateY(-8px)}
+.scene-media{aspect-ratio:4/3.4;overflow:hidden;border-radius:2px;background:var(--paper-2)}
+.scene-media img,.scene-media video{width:100%;height:100%;object-fit:cover;display:block;
+  animation:sceneDrift 14s ease-in-out infinite alternate}
+@keyframes sceneDrift{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,1.5%)}}
+.scene-pola figcaption{height:62px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15.5px;letter-spacing:.06em;color:#5A564C;text-align:center}
+.scene-pin{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#E87A5E,#C84B31 65%,#9E3822);box-shadow:0 3px 7px rgba(90,40,20,.4)}
+.scene h3{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.08em;margin:38px 6px 12px;text-align:center}
+.scene p{font-size:15px;line-height:2;color:var(--ink-soft);text-align:center;margin:0 auto;max-width:320px}
+@media (max-width:900px){
+  .scene-grid{grid-template-columns:1fr;max-width:480px;gap:56px;margin-top:56px}
+  .scene{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.scene-media img{animation:none}}

@@ -27,6 +27,7 @@ const I18N = {
     joinNote: "Google 一键或邮箱验证码 · 30 秒进墙",
     priceCn: "Pro <b>¥15</b> / 月 · <b>¥98</b> / 年 · 微信 / 支付宝", priceGlobal: "Pro <b>$8</b> / 月 · <b>$64</b> / 年 · <b>$99</b> 买断",
     thoughts: ["一个还没想清楚的念头", "刚才闪过的画面", "这句先记下来", "感觉和它有关", "先贴上来再说", "未命名 · 01", "以后会懂的", "留给明天的我"],
+    s1cap:"第一次见面那天",s1h:"恋爱墙",s1p:"重要时刻不再散落在相册与聊天记录里。一张张贴住，系成只属于你们的故事。",s2cap:"一部电影，一本书，一次远行",s2h:"探索墙",s2p:"灵感不用先归类。贴上来互相照亮，下一个想法，会自己长出来。",s3cap:"只递给一个人",s3h:"私密墙",s3p:"一道口令，一面只属于你们的墙。对方也能织进来，关系在墙上继续生长。",
     copyLink: "复制落地页链接", copied: "已复制，去递给一个人", shareX: "分享到 X", footKeys: "非线性思考 · 灵感捕捉 · 一起织", seed: "先贴上来再说",
     title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
@@ -56,6 +57,7 @@ const I18N = {
     joinNote: "Google one-tap or email code · In within 30 seconds",
     priceCn: "Pro <b>¥15</b> / month · <b>¥98</b> / year · WeChat / Alipay", priceGlobal: "Pro <b>$8</b> / month · <b>$64</b> / year · <b>$99</b> lifetime",
     thoughts: ["a thought not yet figured out", "that image, just now", "write this down first", "feels related somehow", "pin first, think later", "untitled · 01", "it'll make sense later", "for tomorrow's me"],
+    s1cap:"the day we first met",s1h:"A wall for two hearts",s1p:"The moments that matter, no longer scattered across albums and chats — pinned and woven into your story.",s2cap:"a film, a book, a journey",s2h:"A wall for exploring",s2p:"No filing first. Pin it up, let ideas light each other, and the next one grows on its own.",s3cap:"handed to one person only",s3h:"A private wall",s3p:"One passphrase, one wall that belongs to you two. They can weave in too — the bond keeps growing on the wall.",
     copyLink: "Copy this page's link", copied: "Copied — hand it to someone", shareX: "Share on X", footKeys: "Non-linear thinking · Idea capture · Weave together", seed: "pin first, think later",
     title: "Felt · Pin down the thought before it drifts away"
   }
@@ -107,6 +109,7 @@ document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
 
 // try wall: pin thoughts, threads sag between pins
 const wall = document.getElementById("tryWall");
+if (wall) {
 const threads = document.getElementById("tryThreads");
 const empty = document.getElementById("tryEmpty");
 const done = document.getElementById("tryDone");
@@ -168,6 +171,7 @@ wall.addEventListener("keydown", e => {
   }
 });
 
+}
 // hero light follows the cursor, barely
 const leaves = document.querySelectorAll(".leaves");
 addEventListener("pointermove", e => {
