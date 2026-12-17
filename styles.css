@@ -426,3 +426,5 @@ html[lang="en"] .walls .section-head h2{font-size:clamp(34px,4vw,54px)}
   .scene-text{text-align:center}
   .scene h3,.scene p{text-align:center}
 }
+.scene-text{max-width:430px}
+.scene{margin-bottom:clamp(72px,9vh,110px)}
