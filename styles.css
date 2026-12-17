@@ -202,3 +202,8 @@ h1 br{display:block}
     linear-gradient(180deg, rgba(252,251,247,.78) 0%, rgba(252,251,247,0) 20%, rgba(252,251,247,0) 74%, var(--paper) 100%)}
 }
 @media (prefers-reduced-motion:reduce){.hero-media video{display:none}.hero-media{background:url(hero-poster.jpg) center 42%/cover}}
+/* v6.1: poster under video, small-text contrast */
+.hero-media{background:url(hero-poster.jpg) center 42%/cover no-repeat}
+.hero .eyebrow{background:rgba(252,251,247,.82)}
+.hero .hero-note{display:inline-block;padding:6px 14px;border-radius:999px;color:#57544A;
+  background:rgba(252,251,247,.72);backdrop-filter:blur(8px)}
