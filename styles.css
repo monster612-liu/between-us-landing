@@ -478,3 +478,5 @@ html{scroll-behavior:smooth}
 .walls,.join{max-width:none;background:
   linear-gradient(180deg,rgba(252,251,247,.62),rgba(252,251,247,.45) 40%,rgba(252,251,247,.6)),
   url("felt-texture.jpg?v=45") center top/1700px repeat}
+.caption-doodle{display:flex;align-items:center;justify-content:center}
+.caption-doodle img{height:52px;width:auto;max-width:88%;object-fit:contain;mix-blend-mode:multiply}
