@@ -452,3 +452,17 @@ html{scroll-behavior:smooth}
 
 .pin-mark::after{display:none}
 .brand-name{letter-spacing:.22em}
+
+/* v41: social proof avatar row */
+.social-proof{display:inline-flex;align-items:center;gap:16px;margin-top:38px;text-decoration:none;color:var(--ink);
+  padding:10px 22px 10px 12px;border:1px solid rgba(35,36,38,.1);border-radius:999px;background:rgba(255,255,255,.55);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.social-proof:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(35,36,38,.12)}
+.avatars{display:flex}
+.avatars img,.avatar-more{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2.5px solid #FCFBF7;margin-left:-13px;box-shadow:0 3px 10px rgba(35,36,38,.18)}
+.avatars img:first-child{margin-left:0}
+.avatar-more{display:grid;place-items:center;background:var(--vermilion,#C84B31);color:#fff;font-size:19px;font-weight:600}
+.social-text{font-size:15px;letter-spacing:.14em;font-weight:550}
+.social-arrow{opacity:.55;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.scene{scroll-margin-top:96px}
