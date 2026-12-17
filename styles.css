@@ -353,3 +353,10 @@ h1 br{display:block}
 }
 .hero .hero-core.reveal{transform:translate(-50%,26px)}
 .hero .hero-core.reveal.in{transform:translate(-50%,0)}
+
+/* v25: pin visible, composition raised, title cleaner */
+.hero .hero-core{bottom:clamp(96px,16vh,170px)}
+.hero-pin{position:relative;z-index:2;width:16px;height:16px;margin-bottom:34px;
+  box-shadow:0 5px 12px rgba(90,40,20,.4),0 0 0 5px rgba(252,251,247,.55)}
+.hero .hero-core::before{background:radial-gradient(ellipse at center,rgba(252,251,247,.82) 0,rgba(252,251,247,.45) 48%,rgba(252,251,247,0) 74%)}
+@media (max-width:760px){.hero .hero-core{bottom:84px}}
