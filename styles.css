@@ -258,3 +258,9 @@ h1 br{display:block}
 .hero{max-width:1580px;grid-template-columns:minmax(360px,.92fr) 1.3fr;min-height:94svh;padding-left:clamp(24px,4.5vw,72px);padding-right:clamp(24px,4.5vw,72px)}
 .polaroid figcaption{color:#4E4A40}
 @media (max-width:900px){.hero{min-height:auto}}
+
+/* v16: string anchored to the polaroid pin */
+.hero-string{display:none}
+.pola-string{position:absolute;left:-46%;top:-64px;width:48%;height:110px;pointer-events:none;z-index:-1;overflow:visible}
+.pola-string path{fill:none;stroke:var(--thread,#B9A888);stroke-width:1.4;opacity:.65}
+@media (max-width:900px){.pola-string{display:none}}
