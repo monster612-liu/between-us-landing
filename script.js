@@ -147,7 +147,7 @@ function pinAt(x, y) {
 // seed one card so the first click already weaves a thread
 requestAnimationFrame(() => {
   const rect = wall.getBoundingClientRect();
-  const x = rect.width * 0.3, y = rect.height * 0.34;
+  const x = rect.width * 0.2, y = rect.height * 0.64;
   const card = document.createElement("figure");
   card.className = "tcard"; card.dataset.thought = "seed";
   card.style.left = x + "px"; card.style.top = y + "px";
