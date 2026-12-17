@@ -68,7 +68,7 @@ let lang = (urlLang === "zh" || urlLang === "en") ? urlLang
   || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
 let region = localStorage.getItem("felt-landing:region")
   || (CN_TZ.includes(tz) ? "cn" : "global");
-if (urlLang) region = lang === "zh" ? "cn" : "global";
+if (urlLang) { region = lang === "zh" ? "cn" : "global"; localStorage.setItem("felt-landing:lang", lang); localStorage.setItem("felt-landing:region", region); }
 
 function applyLang() {
   const t = I18N[lang];
@@ -182,9 +182,10 @@ addEventListener("scroll", () => {
   sticky.classList.toggle("show", past && !atJoin);
 }, { passive: true });
 
-// share loop
+// share loop: keep the language the visitor is reading in the shared link
+const shareUrl = () => location.origin + location.pathname + "?lang=" + lang;
 document.getElementById("copyLink").addEventListener("click", async e => {
-  try { await navigator.clipboard.writeText(location.href.split("?")[0]); } catch (_) {}
+  try { await navigator.clipboard.writeText(shareUrl()); } catch (_) {}
   e.target.textContent = I18N[lang].copied;
   if (window.va) va("event", { name: "copy_link" });
 });
@@ -193,7 +194,7 @@ document.getElementById("shareX").addEventListener("click", e => {
     ? "把一闪而过的念头，贴住。Felt 织思墙——不是笔记，不是白板，是一面让想法自己长出关系的墙。"
     : "Pin down the thought before it drifts away. Felt — a wall where ideas grow their own connections.";
   e.currentTarget.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-    + "&url=" + encodeURIComponent(location.href.split("?")[0]);
+    + "&url=" + encodeURIComponent(shareUrl());
   if (window.va) va("event", { name: "share_x" });
 });
 
