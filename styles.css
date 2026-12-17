@@ -265,3 +265,28 @@ h1 br{display:block}
 .pola-string path{fill:none;stroke:var(--thread,#B9A888);stroke-width:1.4;opacity:.65}
 @media (max-width:900px){.pola-string{display:none}}
 .pola-string{left:-44%;width:50%}
+
+/* v18: one polaroid as the hero object, copy lives in its white frame */
+.hero{display:block;min-height:auto;max-width:none;padding:138px 24px 96px;text-align:left}
+.polaroid{width:min(920px,94vw);margin:0 auto;padding:22px 22px 0;transform:rotate(-.8deg)}
+.polaroid:hover{transform:rotate(0deg) scale(1.006)}
+.pola-body{display:block;height:auto;padding:20px 10px 34px}
+.pola-meta{display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);
+  font-size:13.5px;letter-spacing:.05em;color:#8A8474;padding-bottom:16px;border-bottom:1px solid #EFE9DC}
+.pola-meta em{font-style:normal;letter-spacing:.18em;color:#B4AC99;white-space:nowrap}
+.pola-body .hero-core{max-width:none;padding-top:22px}
+.pola-body .eyebrow{margin:0 0 12px}
+.pola-body h1{font-size:clamp(36px,4.4vw,56px);line-height:1.3;margin:0}
+.pola-row{display:flex;align-items:flex-end;justify-content:space-between;gap:36px;margin-top:18px}
+.pola-row .hero-sub{margin:0;max-width:520px;font-size:16.5px;line-height:1.95}
+.pola-cta{flex:none;text-align:center}
+.pola-cta .hero-note{margin-top:14px;white-space:nowrap}
+.pola-string{left:-30%;width:34%}
+@media (max-width:760px){
+  .hero{padding:112px 14px 76px}
+  .polaroid{padding:14px 14px 0}
+  .pola-body{padding:16px 4px 26px}
+  .pola-row{flex-direction:column;align-items:flex-start;gap:22px}
+  .pola-cta{text-align:left}
+  .pola-meta{font-size:12px}
+}
