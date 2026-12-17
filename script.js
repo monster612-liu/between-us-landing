@@ -27,7 +27,7 @@ const I18N = {
     joinNote: "Google 一键或邮箱验证码 · 30 秒进墙",
     priceCn: "Pro <b>¥15</b> / 月 · <b>¥98</b> / 年 · 微信 / 支付宝", priceGlobal: "Pro <b>$8</b> / 月 · <b>$64</b> / 年 · <b>$99</b> 买断",
     thoughts: ["一个还没想清楚的念头", "刚才闪过的画面", "这句先记下来", "感觉和它有关", "先贴上来再说", "未命名 · 01", "以后会懂的", "留给明天的我"],
-    s1cap:"第一次见面那天",s1h:"恋爱 Felt",s1p:"重要时刻不再散落在相册与聊天记录里。一张张贴住，慢慢叠出你们的温度。",s2cap:"一部电影，一本书，一次远行",s2h:"探索 Felt",s2p:"贴一部电影，一本书，一次远行。思想像沙子一样涌现成了沙丘。",s3cap:"只递给一个人",s3h:"碰触 Felt",s3p:"把你散乱的念头摊上去，让它在另一个人那里，也被感受到。不用整理成文，念头碰着念头，感受彼此的回响。",
+    s1cap:"📸 ❤️ 🌅 🧶",s1h:"恋爱 Felt",s1p:"重要时刻不再散落在相册与聊天记录里。一张张贴住，慢慢叠出你们的温度。",s2cap:"🎬 📖 ✈️ 🏜️",s2h:"探索 Felt",s2p:"贴🎬 📖 ✈️ 🏜️。思想像沙子一样涌现成了沙丘。",s3cap:"💭 🧶 💭 🫂",s3h:"碰触 Felt",s3p:"把你散乱的念头摊上去，让它在另一个人那里，也被感受到。不用整理成文，念头碰着念头，感受彼此的回响。",
     copyLink: "复制落地页链接", copied: "已复制，去递给一个人", shareX: "分享到 X", footKeys: "非线性思考 · 灵感捕捉 · 一起织", seed: "先贴上来再说",
     title: "Felt · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
@@ -57,7 +57,7 @@ const I18N = {
     joinNote: "Google one-tap or email code · In within 30 seconds",
     priceCn: "Pro <b>¥15</b> / month · <b>¥98</b> / year · WeChat / Alipay", priceGlobal: "Pro <b>$8</b> / month · <b>$64</b> / year · <b>$99</b> lifetime",
     thoughts: ["a thought not yet figured out", "that image, just now", "write this down first", "feels related somehow", "pin first, think later", "untitled · 01", "it'll make sense later", "for tomorrow's me"],
-    s1cap:"the day we first met",s1h:"Love Felt",s1p:"The moments that matter, no longer scattered across albums and chats. Pinned one by one, slowly layering into your warmth.",s2cap:"a film, a book, a journey",s2h:"Explore Felt",s2p:"Pin a film, a book, a journey. Thoughts emerge like sand, gathering into dunes.",s3cap:"handed to one person only",s3h:"Touch Felt",s3p:"Spread your scattered thoughts on the wall, and let them be felt by someone else. No need to write it all out — thought touching thought, feeling each other's echo.",
+    s1cap:"📸 ❤️ 🌅 🧶",s1h:"Love Felt",s1p:"The moments that matter, no longer scattered across albums and chats. Pinned one by one, slowly layering into your warmth.",s2cap:"🎬 📖 ✈️ 🏜️",s2h:"Explore Felt",s2p:"Pin 🎬 📖 ✈️ 🏜️. Thoughts emerge like sand, gathering into dunes.",s3cap:"💭 🧶 💭 🫂",s3h:"Touch Felt",s3p:"Spread your scattered thoughts on the wall, and let them be felt by someone else. No need to write it all out — thought touching thought, feeling each other's echo.",
     copyLink: "Copy this page's link", copied: "Copied — hand it to someone", shareX: "Share on X", footKeys: "Non-linear thinking · Idea capture · Weave together", seed: "pin first, think later",
     title: "Felt · Pin down the thought before it drifts away"
   }

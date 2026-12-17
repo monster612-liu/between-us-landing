@@ -469,3 +469,9 @@ html{scroll-behavior:smooth}
 .avatars img{width:46px;height:46px;filter:saturate(1.25) contrast(1.06)}
 .avatar-more{width:38px;height:38px;font-size:16px;align-self:center;background:#E8B4A6}
 .social-arrow{opacity:.8;font-weight:600}
+
+/* v45: real felt board texture + emoji captions */
+.walls,.join{position:relative;background:
+  linear-gradient(180deg,rgba(252,251,247,.55),rgba(252,251,247,.35) 30%,rgba(252,251,247,.5)),
+  url("felt-texture.jpg?v=45") center/1100px repeat}
+.scene-pola figcaption{font-size:23px;letter-spacing:.35em}
