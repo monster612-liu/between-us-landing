@@ -210,3 +210,10 @@ h1 br{display:block}
 
 /* v9: no veil, raw video texture */
 .hero-veil{display:none}
+
+/* v10: keep raw video, fix only edges + text legibility (no center veil) */
+.hero-veil{display:block;background:linear-gradient(180deg,rgba(252,251,247,0) 82%,var(--paper) 100%)}
+.hero-sub{color:#3E3B33;text-shadow:0 1px 18px rgba(252,251,247,.95),0 0 6px rgba(252,251,247,.9)}
+.hero h1{text-shadow:0 1px 24px rgba(252,251,247,.85)}
+.top .lang-seg{background:rgba(252,251,247,.78);backdrop-filter:blur(8px)}
+.top .top-cta{background:rgba(252,251,247,.78);backdrop-filter:blur(8px)}
