@@ -334,3 +334,22 @@ h1 br{display:block}
 .mini-wall .mcard{max-width:44%}
 .mini-wall .mcard.polaroid{width:106px}
 .mini-wall .mcard p{color:var(--ink-soft)}
+
+/* v24: centered statement over the living wall (Linear/Raycast restraint, Felt kernel) */
+.hero .hero-core{left:50%;right:auto;transform:translateX(-50%);bottom:clamp(72px,13vh,140px);
+  width:min(920px,92vw);max-width:920px;text-align:center}
+.hero .hero-core::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(252,251,247,.72) 0,rgba(252,251,247,.38) 46%,rgba(252,251,247,0) 72%);
+  filter:blur(6px);pointer-events:none}
+.hero-pin{display:block;width:13px;height:13px;margin:0 auto 30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#E87A5E,#C84B31 65%,#9E3822);
+  box-shadow:0 4px 10px rgba(90,40,20,.35)}
+.hero h1{margin:0 0 44px}
+.hero .cta{display:inline-flex;align-items:center;gap:12px}
+@media (max-width:760px){
+  .hero .hero-core{left:50%;right:auto;bottom:72px;width:94vw}
+  .hero-pin{margin-bottom:24px}
+  .hero h1{margin-bottom:36px}
+}
+.hero .hero-core.reveal{transform:translate(-50%,26px)}
+.hero .hero-core.reveal.in{transform:translate(-50%,0)}

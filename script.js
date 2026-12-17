@@ -2,7 +2,7 @@
 // zh → 中文 + 国内价；otherwise English + overseas price. Never both on screen.
 const I18N = {
   zh: {
-    brandCn: "织思墙", topCta: "开始织", cta: "开始织我的墙",
+    brandCn: "织思墙", topCta: "开始织", cta: "贴下第一个念头",
     eyebrow: "一 面 真 实 的 墙",
     h1: "把一闪而过的念头，<br>贴住。",
     heroSub: "眼前这面关于时间的墙，是作者亲手织下的 50 张卡。你的下一个念头，也值得被这样贴住。",
@@ -31,7 +31,7 @@ const I18N = {
     title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
   en: {
-    brandCn: "", topCta: "Start weaving", cta: "Start my wall",
+    brandCn: "", topCta: "Start weaving", cta: "Pin your first thought",
     eyebrow: "A REAL WALL, WOVEN BY HAND",
     h1: "Pin down the thought<br>before it drifts away.",
     heroSub: "This wall about time is real — 50 cards the author wove by hand. Your next thought deserves to be pinned like this.",
