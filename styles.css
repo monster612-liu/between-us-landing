@@ -397,3 +397,12 @@ h1 br{display:block}
   html[lang="en"] .hero h1{font-size:clamp(26px,7.8vw,38px)}
 }
 @media (max-width:900px){.scene.reveal,.scene.reveal.in{transform:none}}
+
+/* v28: scene polaroids larger, more presence */
+.scene-grid{max-width:1400px;gap:clamp(32px,3.6vw,56px);margin-top:84px}
+.scene-pola{padding:20px 20px 0}
+.scene-media{aspect-ratio:4/3.55}
+.scene-pola figcaption{height:68px;font-size:16.5px}
+.scene h3{font-size:25px;margin-top:42px}
+.scene p{font-size:15.5px;max-width:350px}
+@media (max-width:900px){.scene-grid{max-width:540px}}
