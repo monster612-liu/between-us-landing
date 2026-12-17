@@ -59,10 +59,16 @@
   <!-- ① emotion -->
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg?v=11">
-        <source src="hero-wall.webm?v=11" type="video/webm">
-        <source src="hero-wall.mp4?v=11" type="video/mp4">
-      </video>
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg?v=11"></video>
+      <script>
+        // HQ on desktop/fast connections, light rendition on mobile/save-data
+        (function(){var v=document.getElementById("heroVideo");
+          var c=navigator.connection||{};
+          var hq=innerWidth>900&&!c.saveData&&!/2g/.test(c.effectiveType||"");
+          var webm=v.canPlayType('video/webm; codecs="vp9"');
+          v.src=(hq?"hero-hq.":"hero-wall.")+(webm?"webm":"mp4")+"?v=13";
+        })();
+      </script>
       <div class="hero-veil"></div>
     </div>
 
