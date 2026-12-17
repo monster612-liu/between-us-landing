@@ -24,9 +24,8 @@ const I18N = {
     joinH: "免费开始，<br>织满了再说。",
     joinSub: "每面墙免费织 30 张卡、20 根绳。<br>织满了，Pro 让它无限生长。",
     joinNote: "Google 一键或邮箱验证码 · 30 秒进墙",
-    price: "Pro <b>¥15</b> / 月 · <b>¥98</b> / 年 · 微信 / 支付宝",
+    priceCn: "Pro <b>¥15</b> / 月 · <b>¥98</b> / 年 · 微信 / 支付宝", priceGlobal: "Pro <b>$8</b> / 月 · <b>$64</b> / 年 · <b>$99</b> 买断",
     thoughts: ["一个还没想清楚的念头", "刚才闪过的画面", "这句先记下来", "感觉和它有关", "先贴上来再说", "未命名 · 01", "以后会懂的", "留给明天的我"],
-    demoEntry: "或先走进一面真的墙", demoWallTheme: "关于时间", veilTitle: "这面墙，只递给一个人。", veilSub: "galaxy · 50 张卡 · 30 根绳，关于时间。<br>这是作者真实织下的一面墙，只读呈现，慢慢看。", veilPassLabel: "访问口令", veilCopy: "复制", veilCopied: "已复制", veilEnter: "揭开面纱", veilNote: "口令已备好，粘贴即可进入",
     copyLink: "复制落地页链接", copied: "已复制，去递给一个人", shareX: "分享到 X", footKeys: "非线性思考 · 灵感捕捉 · 一起织", seed: "先贴上来再说",
     title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
@@ -53,16 +52,23 @@ const I18N = {
     joinH: "Start free.<br>Upgrade when it's full.",
     joinSub: "Every wall weaves 30 cards and 20 threads for free.<br>When it fills up, Pro lets it grow without limits.",
     joinNote: "Google one-tap or email code · In within 30 seconds",
-    price: "Pro <b>$8</b> / month · <b>$64</b> / year · <b>$99</b> lifetime",
+    priceCn: "Pro <b>¥15</b> / month · <b>¥98</b> / year · WeChat / Alipay", priceGlobal: "Pro <b>$8</b> / month · <b>$64</b> / year · <b>$99</b> lifetime",
     thoughts: ["a thought not yet figured out", "that image, just now", "write this down first", "feels related somehow", "pin first, think later", "untitled · 01", "it'll make sense later", "for tomorrow's me"],
-    demoEntry: "Or step inside a real wall first", demoWallTheme: "on time", veilTitle: "This wall is handed to one person.", veilSub: "galaxy · 50 cards · 30 threads, on time.<br>A real wall the author wove. Read-only — take your time.", veilPassLabel: "Passcode", veilCopy: "Copy", veilCopied: "Copied", veilEnter: "Lift the veil", veilNote: "Passcode ready — just paste it in",
     copyLink: "Copy this page's link", copied: "Copied — hand it to someone", shareX: "Share on X", footKeys: "Non-linear thinking · Idea capture · Weave together", seed: "pin first, think later",
     title: "Felt · Pin down the thought before it drifts away"
   }
 };
 
-let lang = localStorage.getItem("felt-landing:lang")
+// language from browser (or ?lang=), price region from timezone; toggle flips both together
+const CN_TZ = ["Asia/Shanghai","Asia/Urumqi","Asia/Chongqing","Asia/Harbin","Asia/Kashgar"];
+const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+const urlLang = new URLSearchParams(location.search).get("lang");
+let lang = (urlLang === "zh" || urlLang === "en") ? urlLang
+  : localStorage.getItem("felt-landing:lang")
   || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+let region = localStorage.getItem("felt-landing:region")
+  || (CN_TZ.includes(tz) ? "cn" : "global");
+if (urlLang) region = lang === "zh" ? "cn" : "global";
 
 function applyLang() {
   const t = I18N[lang];
@@ -72,18 +78,23 @@ function applyLang() {
     const v = t[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
   });
-  document.getElementById("priceLine").innerHTML = t.price;
-  document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中文";
+  document.getElementById("priceLine").innerHTML = region === "cn" ? t.priceCn : t.priceGlobal;
+  document.querySelectorAll("[data-lang-set]").forEach(b =>
+    b.classList.toggle("active", b.dataset.langSet === lang));
   document.querySelectorAll(".tcard").forEach(c => {
     const i = c.dataset.thought;
     c.lastChild.textContent = i === "seed" ? t.seed : t.thoughts[+i % t.thoughts.length];
   });
 }
-document.getElementById("langToggle").addEventListener("click", () => {
-  lang = lang === "zh" ? "en" : "zh";
-  localStorage.setItem("felt-landing:lang", lang);
-  applyLang();
-});
+document.querySelectorAll("[data-lang-set]").forEach(b =>
+  b.addEventListener("click", () => {
+    lang = b.dataset.langSet;
+    region = lang === "zh" ? "cn" : "global";
+    localStorage.setItem("felt-landing:lang", lang);
+    localStorage.setItem("felt-landing:region", region);
+    applyLang();
+    if (window.va) va("event", { name: "lang_switch", data: { lang, region } });
+  }));
 applyLang();
 
 // scroll reveal
@@ -189,35 +200,3 @@ document.getElementById("shareX").addEventListener("click", e => {
 // CTA funnel events (Vercel Analytics, queued until enabled)
 document.querySelectorAll("[data-cta]").forEach(a =>
   a.addEventListener("click", () => { if (window.va) va("event", { name: "cta_click", data: { position: a.dataset.cta, lang } }); }));
-
-// demo wall: a real private-share wall behind a veil. Swap url/passcode here when rotating.
-const DEMO_WALL = {
-  url: "https://between-us.top/#private-share=af4586cdd2924493",
-  passcode: "微风云端74"
-};
-const veil = document.getElementById("demoVeil");
-document.getElementById("veilPass").textContent = DEMO_WALL.passcode;
-document.getElementById("veilEnter").href = DEMO_WALL.url;
-function openVeil() {
-  veil.hidden = false;
-  requestAnimationFrame(() => veil.classList.add("show"));
-  document.getElementById("veilClose").focus();
-  if (window.va) va("event", { name: "demo_wall_open" });
-}
-function closeVeil() {
-  veil.classList.remove("show");
-  setTimeout(() => veil.hidden = true, 320);
-}
-document.getElementById("demoEntry").addEventListener("click", openVeil);
-document.getElementById("veilClose").addEventListener("click", closeVeil);
-veil.addEventListener("click", e => { if (e.target === veil) closeVeil(); });
-addEventListener("keydown", e => { if (e.key === "Escape" && !veil.hidden) closeVeil(); });
-document.getElementById("veilCopy").addEventListener("click", async e => {
-  try { await navigator.clipboard.writeText(DEMO_WALL.passcode); } catch (_) {}
-  e.target.textContent = I18N[lang].veilCopied;
-  setTimeout(() => e.target.textContent = I18N[lang].veilCopy, 1800);
-});
-document.getElementById("veilEnter").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(DEMO_WALL.passcode); } catch (_) {}
-  if (window.va) va("event", { name: "demo_wall_enter" });
-});
