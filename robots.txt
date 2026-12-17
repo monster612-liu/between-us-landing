@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://between-us-landing.vercel.app/sitemap.xml
+Sitemap: https://feltlove.top/sitemap.xml
