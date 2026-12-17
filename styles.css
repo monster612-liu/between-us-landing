@@ -207,3 +207,6 @@ h1 br{display:block}
 .hero .eyebrow{background:rgba(252,251,247,.82)}
 .hero .hero-note{display:inline-block;padding:6px 14px;border-radius:999px;color:#57544A;
   background:rgba(252,251,247,.72);backdrop-filter:blur(8px)}
+
+/* v9: no veil, raw video texture */
+.hero-veil{display:none}
