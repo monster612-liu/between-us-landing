@@ -299,3 +299,9 @@ h1 br{display:block}
 .hero .polaroid .hero-core{position:static;max-width:none;text-align:left}
 .hero .polaroid h1{position:static}
 @media (max-width:760px){.hero .polaroid{width:96vw}}
+
+/* v20: hero polaroid width must not leak into mini-wall polaroid card */
+.mini-wall .mcard.polaroid{width:auto;max-width:none;margin:0;animation:none}
+.hero .pola-row .hero-sub{text-align:left}
+.mini-wall .mcard.polaroid{transform:rotate(var(--r));box-shadow:0 6px 18px rgba(60,50,30,.12)}
+.mini-wall .mcard.polaroid:hover{transform:rotate(var(--r))}
