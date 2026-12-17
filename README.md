@@ -25,3 +25,9 @@ Felt 织思墙的营销落地页。**与产品本体严格区分：**
 ## 结构
 
 纯静态，零构建：`index.html` / `styles.css` / `script.js`。Vercel 直接部署。
+
+## v2（2026-12-17）SEO 与转化
+
+- SEO：canonical / hreflang / OG+Twitter 卡片（og.png 1200×630）/ JSON-LD SoftwareApplication / robots.txt / sitemap.xml。绑自定义域名时把 canonical、og:url、og:image、robots、sitemap 里的 vercel 域名一并换掉。
+- 转化：CTA 全带 UTM（utm_content 区分 hero/try/join/top/sticky）；试玩墙预置一张种子卡，点 2 张即出转化入口；移动端吸底 CTA；复制链接 / 分享到 X。
+- 数据：已埋 Vercel Analytics 脚本与 cta_click / copy_link / share_x 事件，需在 Vercel 项目 Analytics 页点一次 Enable 才开始收数。

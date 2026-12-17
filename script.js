@@ -6,7 +6,7 @@ const I18N = {
     eyebrow: "非 线 性 思 考 墙",
     h1: "把一闪而过的念头，<br>贴住。",
     heroSub: "不是笔记，不是白板。<br>是一面让想法自己长出关系的墙。",
-    heroNote: "免费 · 打开就能织 · 不用下载",
+    heroNote: "免费 · 打开就能织 · 不用下载 · 无需信用卡",
     hc1: "凌晨三点，<br>那个画面又回来了", hc2: "海边，风很大",
     hc3: "她说：先别想清楚，<br>先贴上来", hc4: "未命名 · 07",
     wallsH: "先让碎片共存，<br>关系会自己浮现。",
@@ -26,14 +26,15 @@ const I18N = {
     joinNote: "Google 一键或邮箱验证码 · 30 秒进墙",
     price: "Pro <b>¥15</b> / 月 · <b>¥98</b> / 年 · 微信 / 支付宝",
     thoughts: ["一个还没想清楚的念头", "刚才闪过的画面", "这句先记下来", "感觉和它有关", "先贴上来再说", "未命名 · 01", "以后会懂的", "留给明天的我"],
-    title: "Felt 织思墙 · 把一闪而过的念头贴住"
+    copyLink: "复制落地页链接", copied: "已复制，去递给一个人", shareX: "分享到 X", footKeys: "非线性思考 · 灵感捕捉 · 一起织", seed: "先贴上来再说",
+    title: "Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
   en: {
     brandCn: "", topCta: "Start weaving", cta: "Start weaving",
     eyebrow: "A NON-LINEAR THINKING WALL",
     h1: "Pin down the thought<br>before it drifts away.",
     heroSub: "Not notes. Not a whiteboard.<br>A wall where ideas grow their own connections.",
-    heroNote: "Free · Weave right in your browser · No download",
+    heroNote: "Free · In your browser · No download · No credit card",
     hc1: "3 a.m. —<br>that image came back", hc2: "the sea, windy",
     hc3: "She said: don't figure it out yet,<br>pin it first", hc4: "untitled · 07",
     wallsH: "Let fragments coexist first.<br>Connections surface on their own.",
@@ -53,6 +54,7 @@ const I18N = {
     joinNote: "Google one-tap or email code · In within 30 seconds",
     price: "Pro <b>$8</b> / month · <b>$64</b> / year · <b>$99</b> lifetime",
     thoughts: ["a thought not yet figured out", "that image, just now", "write this down first", "feels related somehow", "pin first, think later", "untitled · 01", "it'll make sense later", "for tomorrow's me"],
+    copyLink: "Copy this page's link", copied: "Copied — hand it to someone", shareX: "Share on X", footKeys: "Non-linear thinking · Idea capture · Weave together", seed: "pin first, think later",
     title: "Felt · Pin down the thought before it drifts away"
   }
 };
@@ -70,6 +72,10 @@ function applyLang() {
   });
   document.getElementById("priceLine").innerHTML = t.price;
   document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中文";
+  document.querySelectorAll(".tcard").forEach(c => {
+    const i = c.dataset.thought;
+    c.lastChild.textContent = i === "seed" ? t.seed : t.thoughts[+i % t.thoughts.length];
+  });
 }
 document.getElementById("langToggle").addEventListener("click", () => {
   lang = lang === "zh" ? "en" : "zh";
@@ -89,7 +95,7 @@ const wall = document.getElementById("tryWall");
 const threads = document.getElementById("tryThreads");
 const empty = document.getElementById("tryEmpty");
 const done = document.getElementById("tryDone");
-let pins = [], thoughtIdx = 0;
+let pins = [], thoughtIdx = 0, userPins = 0;
 
 function pinAt(x, y) {
   const rect = wall.getBoundingClientRect();
@@ -101,7 +107,9 @@ function pinAt(x, y) {
   card.style.left = x + "px";
   card.style.top = y + "px";
   card.style.setProperty("--r", (Math.random() * 5 - 2.5).toFixed(1) + "deg");
-  card.innerHTML = "<i></i>" + thoughts[thoughtIdx++ % thoughts.length];
+  const ti = thoughtIdx++;
+  card.dataset.thought = ti;
+  card.innerHTML = "<i></i>" + thoughts[ti % thoughts.length];
   wall.appendChild(card);
   empty.style.opacity = "0";
 
@@ -119,8 +127,20 @@ function pinAt(x, y) {
     path.style.strokeDashoffset = "0";
   }
   pins.push({ x, y });
-  if (pins.length >= 3) done.hidden = false;
+  if (++userPins >= 2) done.hidden = false;
 }
+// seed one card so the first click already weaves a thread
+requestAnimationFrame(() => {
+  const rect = wall.getBoundingClientRect();
+  const x = rect.width * 0.3, y = rect.height * 0.34;
+  const card = document.createElement("figure");
+  card.className = "tcard"; card.dataset.thought = "seed";
+  card.style.left = x + "px"; card.style.top = y + "px";
+  card.style.setProperty("--r", "-2deg");
+  card.innerHTML = "<i></i>" + I18N[lang].seed;
+  wall.appendChild(card);
+  pins.push({ x, y });
+});
 wall.addEventListener("click", e => {
   const rect = wall.getBoundingClientRect();
   pinAt(e.clientX - rect.left, e.clientY - rect.top);
@@ -139,3 +159,31 @@ addEventListener("pointermove", e => {
   const dx = (e.clientX / innerWidth - 0.5) * 14, dy = (e.clientY / innerHeight - 0.5) * 10;
   leaves.forEach((l, i) => l.style.translate = `${dx * (i ? -1 : 1)}px ${dy}px`);
 }, { passive: true });
+
+// sticky mobile CTA: appears after hero, hides at conversion section
+const sticky = document.getElementById("stickyCta");
+const joinSec = document.querySelector(".join");
+addEventListener("scroll", () => {
+  const past = scrollY > innerHeight * 0.85;
+  const atJoin = joinSec.getBoundingClientRect().top < innerHeight * 0.7;
+  sticky.classList.toggle("show", past && !atJoin);
+}, { passive: true });
+
+// share loop
+document.getElementById("copyLink").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(location.href.split("?")[0]); } catch (_) {}
+  e.target.textContent = I18N[lang].copied;
+  if (window.va) va("event", { name: "copy_link" });
+});
+document.getElementById("shareX").addEventListener("click", e => {
+  const text = lang === "zh"
+    ? "把一闪而过的念头，贴住。Felt 织思墙——不是笔记，不是白板，是一面让想法自己长出关系的墙。"
+    : "Pin down the thought before it drifts away. Felt — a wall where ideas grow their own connections.";
+  e.currentTarget.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
+    + "&url=" + encodeURIComponent(location.href.split("?")[0]);
+  if (window.va) va("event", { name: "share_x" });
+});
+
+// CTA funnel events (Vercel Analytics, queued until enabled)
+document.querySelectorAll("[data-cta]").forEach(a =>
+  a.addEventListener("click", () => { if (window.va) va("event", { name: "cta_click", data: { position: a.dataset.cta, lang } }); }));

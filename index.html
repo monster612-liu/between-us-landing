@@ -3,12 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felt 织思墙 · 把一闪而过的念头贴住</title>
-<meta name="description" content="不是笔记，不是白板。是一面让想法自己长出关系的墙。免费开始织。">
-<meta property="og:title" content="Felt 织思墙 · 把一闪而过的念头贴住">
-<meta property="og:description" content="先让碎片共存，关系会自己浮现。">
+<title>Felt 织思墙 · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉</title>
+<meta name="description" content="Felt 织思墙：不是笔记，不是白板。把灵感碎片贴上墙，用棉绳系住感觉有关的一切，让想法自己长出关系。可私密分享、邀请朋友一起织。免费开始，每面墙 30 张卡。">
+<meta name="keywords" content="Felt,织思墙,非线性思考,灵感捕捉,创意工具,协作白板替代,思维墙,non-linear thinking,idea capture">
+<meta name="author" content="Felt">
+<meta name="theme-color" content="#FCFBF7">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://between-us-landing.vercel.app/">
+<link rel="alternate" hreflang="zh-CN" href="https://between-us-landing.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://between-us-landing.vercel.app/">
+<link rel="alternate" hreflang="x-default" href="https://between-us-landing.vercel.app/">
+<meta property="og:site_name" content="Felt 织思墙">
+<meta property="og:title" content="Felt 织思墙 · 把一闪而过的念头，贴住。">
+<meta property="og:description" content="先让碎片共存，关系会自己浮现。免费开始织。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://between-us.top">
+<meta property="og:url" content="https://between-us-landing.vercel.app/">
+<meta property="og:image" content="https://between-us-landing.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Felt 织思墙：把一闪而过的念头，贴住。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Felt 织思墙 · 把一闪而过的念头，贴住。">
+<meta name="twitter:description" content="不是笔记，不是白板。是一面让想法自己长出关系的墙。">
+<meta name="twitter:image" content="https://between-us-landing.vercel.app/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Felt 织思墙","alternateName":"Felt","applicationCategory":"DesignApplication","operatingSystem":"Web","url":"https://between-us.top","inLanguage":["zh-CN","en"],"description":"非线性思考墙：把灵感碎片贴上墙，用棉绳系住感觉有关的一切，让想法自己长出关系。","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"每面墙免费 30 张卡、20 根绳"},{"@type":"Offer","name":"Pro","price":"8","priceCurrency":"USD","description":"无限卡片与棉绳、私密可参与分享"}]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='7' fill='%23C84B31'/%3E%3Cpath d='M16 20 L16 29' stroke='%23232426' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,7 +49,7 @@
   </a>
   <nav class="top-right">
     <button id="langToggle" class="lang" type="button">EN</button>
-    <a class="top-cta" href="https://between-us.top" data-i18n="topCta">开始织</a>
+    <a class="top-cta" data-cta="top" href="https://between-us.top/?utm_source=landing&utm_medium=web&utm_campaign=seed&utm_content=top" data-i18n="topCta">开始织</a>
   </nav>
 </header>
 
@@ -51,8 +73,8 @@
       <p class="eyebrow" data-i18n="eyebrow">非 线 性 思 考 墙</p>
       <h1 data-i18n="h1">把一闪而过的念头，<br>贴住。</h1>
       <p class="hero-sub" data-i18n="heroSub">不是笔记，不是白板。<br>是一面让想法自己长出关系的墙。</p>
-      <a class="cta" href="https://between-us.top"><span data-i18n="cta">开始织</span><span class="cta-arrow" aria-hidden="true">→</span></a>
-      <p class="hero-note" data-i18n="heroNote">免费 · 打开就能织 · 不用下载</p>
+      <a class="cta" data-cta="hero" href="https://between-us.top/?utm_source=landing&utm_medium=web&utm_campaign=seed&utm_content=hero"><span data-i18n="cta">开始织</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      <p class="hero-note" data-i18n="heroNote">免费 · 打开就能织 · 不用下载 · 无需信用卡</p>
     </div>
 
     <a class="scroll-hint" href="#walls" aria-label="scroll"><span></span></a>
@@ -112,7 +134,7 @@
       </div>
       <p class="try-done" id="tryDone" hidden>
         <span data-i18n="tryDone">就是这种感觉。</span>
-        <a href="https://between-us.top" data-i18n="tryDoneCta">去真正的墙上继续织 →</a>
+        <a data-cta="try" href="https://between-us.top/?utm_source=landing&utm_medium=web&utm_campaign=seed&utm_content=try" data-i18n="tryDoneCta">去真正的墙上继续织 →</a>
       </p>
     </div>
   </section>
@@ -124,19 +146,29 @@
       <h2 data-i18n="joinH">免费开始，<br>织满了再说。</h2>
       <p class="join-sub" data-i18n="joinSub">每面墙免费织 30 张卡、20 根绳。<br>织满了，Pro 让它无限生长。</p>
       <p class="price" id="priceLine"></p>
-      <a class="cta" href="https://between-us.top"><span data-i18n="cta">开始织</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+      <a class="cta" data-cta="join" href="https://between-us.top/?utm_source=landing&utm_medium=web&utm_campaign=seed&utm_content=join"><span data-i18n="cta">开始织</span><span class="cta-arrow" aria-hidden="true">→</span></a>
       <p class="hero-note" data-i18n="joinNote">Google 一键或邮箱验证码 · 30 秒进墙</p>
+      <p class="share-row">
+        <button id="copyLink" type="button" data-i18n="copyLink">复制落地页链接</button>
+        <span aria-hidden="true">·</span>
+        <a id="shareX" href="#" target="_blank" rel="noopener" data-i18n="shareX">分享到 X</a>
+      </p>
     </div>
   </section>
 
 </main>
 
+<a class="sticky-cta" id="stickyCta" data-cta="sticky" href="https://between-us.top/?utm_source=landing&utm_medium=web&utm_campaign=seed&utm_content=sticky"><span data-i18n="cta">开始织</span><span aria-hidden="true"> →</span></a>
+
 <footer>
   <span>Felt <span data-i18n="brandCn">织思墙</span></span>
-  <span class="foot-line">Light falls on paper, leaves sway.</span>
+  <span class="foot-line">Light falls on paper, leaves sway. · <span data-i18n="footKeys">非线性思考 · 灵感捕捉 · 一起织</span></span>
   <a href="https://between-us.top">between-us.top</a>
 </footer>
 
-<script src="script.js"></script>
+<noscript><p style="text-align:center;padding:20px;font-family:serif">Felt 织思墙 · 把一闪而过的念头贴住。<a href="https://between-us.top" style="color:#C84B31">免费开始织 →</a></p></noscript>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="script.js"></script>
 </body>
 </html>
