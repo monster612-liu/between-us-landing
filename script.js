@@ -2,9 +2,9 @@
 // zh → 中文 + 国内价；otherwise English + overseas price. Never both on screen.
 const I18N = {
   zh: {
-    brandCn: "", navScenes: "场景", navPrice: "价格", topCta: "开始织", cta: "贴下第一个念头",
+    brandCn: "", navScenes: "场景", navPrice: "价格", topCta: "开始贴", cta: "贴下第一个念头",
     eyebrow: "一 面 真 实 的 墙",
-    h1: "把一闪而过的念头，<br>贴住。",
+    h1: "把一闪而过的念头，贴住。",
     heroSub: "眼前这面关于时间的墙，是作者亲手织下的 50 张卡。你的下一个念头，也值得被这样贴住。",
     polaCap: "galaxy · 关于时间 —— 作者亲手织下的 50 张卡",
     heroNote: "免费 · 打开就能织 · 不用下载 · 无需信用卡",
@@ -32,9 +32,9 @@ const I18N = {
     title: "Felt · 把一闪而过的念头贴住 | 非线性思考与灵感捕捉"
   },
   en: {
-    brandCn: "", navScenes: "Scenes", navPrice: "Pricing", topCta: "Start weaving", cta: "Pin your first thought",
+    brandCn: "", navScenes: "Scenes", navPrice: "Pricing", topCta: "Start pinning", cta: "Pin your first thought",
     eyebrow: "A REAL WALL, WOVEN BY HAND",
-    h1: "Pin down the thought<br>before it drifts away.",
+    h1: "Pin down the thought before it drifts away.",
     heroSub: "This wall about time is real — 50 cards the author wove by hand. Your next thought deserves to be pinned like this.",
     polaCap: "galaxy · on time — 50 cards, woven by hand",
     heroNote: "Free · In your browser · No download · No credit card",
