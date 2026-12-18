@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://feltlove.top/sitemap.xml
+Sitemap: https://feltpin.com/sitemap.xml
