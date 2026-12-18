@@ -215,7 +215,7 @@ document.querySelectorAll("[data-cta]").forEach(a =>
   const inbound = new URLSearchParams(location.search);
   const source = inbound.get("utm_source");
   if (!source) return;
-  document.querySelectorAll('a[href*="between-us.top"]').forEach(a => {
+  document.querySelectorAll('a[href*="app.feltpin.com"]').forEach(a => {
     const u = new URL(a.href);
     u.searchParams.set("utm_source", source);
     u.searchParams.set("utm_medium", inbound.get("utm_medium") || "seed");
