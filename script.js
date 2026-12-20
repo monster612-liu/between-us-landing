@@ -223,3 +223,25 @@ document.querySelectorAll("[data-cta]").forEach(a =>
     a.href = u.toString();
   });
 })();
+
+
+// scene videos: zero download until scrolled near; pause when away.
+// Safari (no VP9 WebM) gets the MP4, everyone else the smaller WebM.
+(() => {
+  const vids = document.querySelectorAll(".scene-video");
+  if (!vids.length) return;
+  const c = navigator.connection || {};
+  if (c.saveData || /2g/.test(c.effectiveType || "") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src) {
+        const webm = v.canPlayType('video/webm; codecs="vp9"');
+        v.src = v.dataset.name + (webm ? ".webm" : ".mp4") + "?v=" + v.dataset.ver;
+      }
+      v.play && v.play().catch(() => {});
+    } else if (!v.paused) v.pause();
+  }), { rootMargin: "240px 0px", threshold: 0.12 });
+  vids.forEach(v => io.observe(v));
+})();
