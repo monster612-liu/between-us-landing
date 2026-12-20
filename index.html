@@ -63,13 +63,20 @@
   <!-- ① emotion -->
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg?v=11"></video>
+      <video id="heroVideo" muted loop playsinline preload="none" poster="hero-poster.jpg?v=11"></video>
       <script>
+        // Poster + copy + CTA first; hero video loads only after the page is
+        // interactive, and never on save-data / 2g / reduced-motion.
         (function(){var v=document.getElementById("heroVideo");
           var c=navigator.connection||{};
-          var hq=innerWidth>900&&!c.saveData&&!/2g/.test(c.effectiveType||"");
-          var webm=v.canPlayType('video/webm; codecs="vp9"');
-          v.src=(hq?"hero-max.":"hero-wall.")+(webm?"webm":"mp4")+"?v=21";
+          if(c.saveData||/2g/.test(c.effectiveType||"")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+          var load=function(){
+            var webm=v.canPlayType('video/webm; codecs="vp9"');
+            v.src=(innerWidth>900?(webm?"hero-max.webm?v=21":"hero-wall.mp4?v=21"):(webm?"hero-wall.webm?v=21":"hero-wall.mp4?v=21"));
+            v.play&&v.play().catch(function(){});
+          };
+          if("requestIdleCallback"in window)requestIdleCallback(load,{timeout:1200});
+          else addEventListener("load",function(){setTimeout(load,300)},{once:true});
         })();
       </script>
       <div class="hero-fade"></div>
@@ -98,7 +105,7 @@
       <article class="scene reveal" id="scene-love" style="--r:-2deg;--lift:0px">
         <figure class="scene-pola">
           <span class="scene-pin" aria-hidden="true"></span>
-          <div class="scene-media"><video autoplay muted loop playsinline preload="metadata" poster="scene-love.jpg?v=35"><source src="scene-love.webm?v=35" type="video/webm"><source src="scene-love.mp4?v=35" type="video/mp4"></video></div>
+          <div class="scene-media"><video class="scene-video" muted loop playsinline preload="none" data-name="scene-love" data-ver="35" poster="scene-love.jpg?v=35"></video></div>
           
         </figure>
         <div class="scene-text"><h3 data-i18n="s1h">恋爱 Felt</h3>
@@ -107,7 +114,7 @@
       <article class="scene reveal" style="--r:1.6deg;--lift:44px">
         <figure class="scene-pola">
           <span class="scene-pin" aria-hidden="true"></span>
-          <div class="scene-media"><video autoplay muted loop playsinline preload="metadata" poster="scene-explore.jpg?v=26"><source src="scene-explore.webm?v=32" type="video/webm"><source src="scene-explore.mp4?v=32" type="video/mp4"></video></div>
+          <div class="scene-media"><video class="scene-video" muted loop playsinline preload="none" data-name="scene-explore" data-ver="32" poster="scene-explore.jpg?v=26"></video></div>
           
         </figure>
         <div class="scene-text"><h3 data-i18n="s2h">探索 Felt</h3>
@@ -116,7 +123,7 @@
       <article class="scene reveal" style="--r:-1.2deg;--lift:8px">
         <figure class="scene-pola">
           <span class="scene-pin" aria-hidden="true"></span>
-          <div class="scene-media"><video autoplay muted loop playsinline preload="metadata" poster="scene-share.jpg?v=34"><source src="scene-share.webm?v=34" type="video/webm"><source src="scene-share.mp4?v=34" type="video/mp4"></video></div>
+          <div class="scene-media"><video class="scene-video" muted loop playsinline preload="none" data-name="scene-share" data-ver="34" poster="scene-share.jpg?v=34"></video></div>
           
         </figure>
         <div class="scene-text"><h3 data-i18n="s3h">碰触 Felt</h3>
@@ -155,6 +162,6 @@
 <noscript><p style="text-align:center;padding:20px;font-family:serif">Felt · 把一闪而过的念头贴住。<a href="https://app.feltpin.com" style="color:#C84B31">免费开始贴 →</a></p></noscript>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script defer src="script.js?v=57"></script>
+<script defer src="script.js?v=58"></script>
 </body>
 </html>
