@@ -204,7 +204,7 @@ document.getElementById("shareX").addEventListener("click", e => {
   if (window.va) va("event", { name: "share_x" });
 });
 
-// CTA funnel events (Vercel Analytics, queued until enabled)
+// CTA funnel events (Vercel Analytics enabled 2026-12-24; insights script in index.html)
 document.querySelectorAll("[data-cta]").forEach(a =>
   a.addEventListener("click", () => { if (window.va) va("event", { name: "cta_click", data: { position: a.dataset.cta, lang } }); }));
 
